@@ -30,6 +30,11 @@ def engineer_features(raw: pd.DataFrame) -> pd.DataFrame:
 
 
 def make_pipeline(model) -> Pipeline:
+    """Wrap a model with feature engineering, scaling and one-hot encoding.
+
+    The pipeline takes raw columns from the CSV, so the app can pass user input
+    as is. The scaler is fitted only on the data given to fit().
+    """
     encode_scale = ColumnTransformer(
         [("num", StandardScaler(), SCALE_COLS),
          ("flag", "passthrough", FLAG_COLS),
